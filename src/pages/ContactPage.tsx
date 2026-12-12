@@ -7,23 +7,24 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Phone,
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { MagneticCard, PageTransition, RevealBlock } from '../components/MotionPrimitives';
 
 export const ContactPage: React.FC = () => {
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [name, setName] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [drafted, setDrafted] = useState(false);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value: string, field: 'email' | 'phone') => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2000);
     } catch {
       // Fallback ignored if clipboard blocked
     }
@@ -74,10 +75,10 @@ export const ContactPage: React.FC = () => {
                   </span>
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
+                    onClick={() => handleCopy(PROFILE.email, 'email')}
                     className="inline-flex items-center gap-1 rounded-full bg-[#f5e6ea] px-2.5 py-1 text-[11px] font-semibold text-[#963c53] hover:bg-[#edd2da] cursor-pointer"
                   >
-                    {copied ? (
+                    {copiedField === 'email' ? (
                       <>
                         <Check className="h-3 w-3" /> Copied
                       </>
@@ -93,6 +94,36 @@ export const ContactPage: React.FC = () => {
                   className="block font-mono text-xs text-[#1b1620] hover:text-[#963c53] break-all"
                 >
                   {PROFILE.email}
+                </a>
+              </div>
+
+              <div className="rounded-2xl border border-[#e7d6dc] bg-white/90 p-4 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold text-[#6c57a6]">
+                    <Phone className="h-4 w-4" />
+                    Mobile
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(PROFILE.phone, 'phone')}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#eee9f8] px-2.5 py-1 text-[11px] font-semibold text-[#5e4899] hover:bg-[#e3dbf5] cursor-pointer"
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="h-3 w-3" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" /> Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                  className="block font-mono text-xs text-[#1b1620] hover:text-[#6c57a6]"
+                >
+                  {PROFILE.phone}
                 </a>
               </div>
 
@@ -235,8 +266,8 @@ export const ContactPage: React.FC = () => {
 
               <div className="mt-8 rounded-2xl border border-[#ebd9df] bg-[#fbf5f7] p-4">
                 <p className="font-display text-lg font-semibold italic text-[#1b1620]">
-                  &ldquo;I build where intelligent models meet reliable systems—turning ideas
-                  from prompt to resilient production architecture.&rdquo;
+                  &ldquo;I enjoy learning new technologies, collaborating with teams, and
+                  turning practical ideas into working software.&rdquo;
                 </p>
               </div>
             </MagneticCard>

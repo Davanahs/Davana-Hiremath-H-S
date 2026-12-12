@@ -23,6 +23,7 @@ interface BlueprintModalProps {
 
 export const BlueprintModal: React.FC<BlueprintModalProps> = ({ project, onClose }) => {
   const prefersReduced = useReducedMotion();
+  const SHOW_PREVIEW_SCREENSHOTS = false;
 
   useEffect(() => {
     if (!project) return;
@@ -145,8 +146,8 @@ export const BlueprintModal: React.FC<BlueprintModalProps> = ({ project, onClose
                 />
               </section>
 
-              {/* Verified Screenshot if present */}
-              {project.screenshotUrl && (
+              {/* Verified Screenshot if present (temporarily hidden via SHOW_PREVIEW_SCREENSHOTS) */}
+              {SHOW_PREVIEW_SCREENSHOTS && project.screenshotUrl && (
                 <section className="overflow-hidden rounded-2xl border border-[#e7d8de] bg-white p-3">
                   <img
                     src={project.screenshotUrl}
@@ -283,6 +284,15 @@ export const BlueprintModal: React.FC<BlueprintModalProps> = ({ project, onClose
                   </ul>
                 </section>
               </div>
+
+              {project.inProgressFeature && (
+                <div className="rounded-2xl border border-[#e8d2d9] bg-[#fdf5f7] px-4 py-3 text-xs text-[#584e5e] flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#963c53] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+                    In Progress
+                  </span>
+                  <span>{project.inProgressFeature}</span>
+                </div>
+              )}
 
               {project.verifiedOutcomes && project.verifiedOutcomes.length > 0 && (
                 <div className="rounded-2xl border border-[#d6e4dc] bg-[#f4faf6] px-4 py-3 text-xs text-[#26543b]">

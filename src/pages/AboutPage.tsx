@@ -7,9 +7,11 @@ import {
   Download,
   GraduationCap,
   HeartHandshake,
+  Languages,
   Lightbulb,
   MapPin,
   Rocket,
+  Sparkles,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { MagneticCard, PageTransition, RevealBlock } from '../components/MotionPrimitives';
@@ -25,8 +27,8 @@ export const AboutPage: React.FC = () => {
               About Me
             </span>
             <h1 className="font-display text-4xl font-bold text-[#1b1620] sm:text-5xl">
-              Engineering systems with{' '}
-              <span className="italic text-kinetic-gradient">clarity, privacy, and resilience</span>.
+              Curious builder focused on{' '}
+              <span className="italic text-kinetic-gradient">software, backend &amp; Generative AI</span>.
             </h1>
             <p className="text-base leading-relaxed text-[#584e5e] sm:text-lg">
               {PROFILE.aboutJourney.whoIAm}
@@ -82,7 +84,7 @@ export const AboutPage: React.FC = () => {
                 <Lightbulb className="h-5 w-5" />
               </span>
               <h2 className="font-display text-2xl font-bold text-[#1b1620]">
-                How I Solve Problems
+                Hands-On Experience
               </h2>
               <p className="text-sm leading-relaxed text-[#584e5e]">
                 {PROFILE.aboutJourney.approach}
@@ -96,7 +98,7 @@ export const AboutPage: React.FC = () => {
                 <HeartHandshake className="h-5 w-5" />
               </span>
               <h2 className="font-display text-2xl font-bold text-[#1b1620]">
-                What I Enjoy Building
+                Curiosity &amp; Collaboration
               </h2>
               <p className="text-sm leading-relaxed text-[#584e5e]">
                 {PROFILE.aboutJourney.whatIEnjoy}
@@ -110,7 +112,7 @@ export const AboutPage: React.FC = () => {
                 <Rocket className="h-5 w-5" />
               </span>
               <h2 className="font-display text-2xl font-bold text-[#1b1620]">
-                Future Direction
+                Looking Ahead
               </h2>
               <p className="text-sm leading-relaxed text-[#584e5e]">
                 {PROFILE.aboutJourney.futureDirection}
@@ -118,6 +120,78 @@ export const AboutPage: React.FC = () => {
             </MagneticCard>
           </RevealBlock>
         </div>
+
+        {/* Languages & Personal Interests */}
+        <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <RevealBlock className="lg:col-span-4">
+            <MagneticCard className="h-full p-6 space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#eee9f8] text-[#6c57a6]">
+                  <Languages className="h-4 w-4" />
+                </span>
+                <div>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#6c57a6]">
+                    Communication
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-[#1b1620]">
+                    Languages
+                  </h2>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-[#584e5e]">
+                Languages I can communicate in across teams, presentations, and everyday conversations:
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {PROFILE.languages.map((lang) => (
+                  <span
+                    key={lang}
+                    className="rounded-full border border-[#e3d2d8] bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#1b1620]"
+                  >
+                    {lang}
+                  </span>
+                ))}
+              </div>
+            </MagneticCard>
+          </RevealBlock>
+
+          <RevealBlock delay={0.06} className="lg:col-span-8">
+            <MagneticCard className="h-full p-6 space-y-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#f5e6ea] text-[#963c53]">
+                  <Sparkles className="h-4 w-4" />
+                </span>
+                <div>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#963c53]">
+                    Beyond Code
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-[#1b1620]">
+                    Personal Interests
+                  </h2>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {PROFILE.personalInterests.map((interest) => (
+                  <div
+                    key={interest.title}
+                    className="rounded-2xl border border-[#e9d9df] bg-white/85 p-3.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xs font-bold text-[#1b1620]">
+                        {interest.title}
+                      </h3>
+                      <span className="rounded-full bg-[#f5e6ea] px-2 py-0.5 font-mono text-[10px] font-medium text-[#963c53]">
+                        {interest.tag}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#584e5e]">
+                      {interest.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </MagneticCard>
+          </RevealBlock>
+        </section>
 
         {/* Academic Education Card */}
         <RevealBlock>

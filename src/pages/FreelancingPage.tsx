@@ -21,12 +21,12 @@ export const FreelancingPage: React.FC = () => {
             Client &amp; Freelance Work
           </span>
           <h1 className="font-display text-4xl font-bold text-[#1b1620] sm:text-5xl">
-            Real-World{' '}
-            <span className="italic text-kinetic-gradient">Client Case Studies</span>
+            Collaborative{' '}
+            <span className="italic text-kinetic-gradient">Client Web Work</span>
           </h1>
           <p className="text-base leading-relaxed text-[#584e5e]">
-            Production-oriented web development delivered for real businesses—translating client
-            brand requirements into responsive, animated, and maintainable web experiences.
+            Client-focused web development work built collaboratively—turning business requirements
+            into responsive pages with clear role attribution.
           </p>
         </RevealBlock>
 
@@ -137,26 +137,15 @@ export const FreelancingPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-2.5">
-                      {item.githubUrl && (
-                        <a
-                          href={item.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1b1620] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#963c53]"
-                        >
-                          <GitBranch className="h-4 w-4" />
-                          Inspect Client Repository
-                        </a>
-                      )}
                       {item.liveUrl ? (
                         <a
                           href={item.liveUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#b8536b]/25 bg-white px-5 py-3 text-xs font-semibold text-[#1b1620] hover:bg-[#f5e6ea]"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1b1620] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#963c53]"
                         >
-                          <Globe className="h-4 w-4 text-[#963c53]" />
-                          Visit Live Client Site
+                          <Globe className="h-4 w-4" />
+                          Live Website
                         </a>
                       ) : (
                         item.liveUrlStatus && (
@@ -164,6 +153,17 @@ export const FreelancingPage: React.FC = () => {
                             {item.liveUrlStatus}
                           </div>
                         )
+                      )}
+                      {item.githubUrl && (
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#b8536b]/25 bg-white px-5 py-3 text-xs font-semibold text-[#1b1620] transition-colors hover:bg-[#f5e6ea]"
+                        >
+                          <GitBranch className="h-4 w-4 text-[#963c53]" />
+                          GitHub Repository
+                        </a>
                       )}
                     </div>
                   </div>
@@ -178,10 +178,10 @@ export const FreelancingPage: React.FC = () => {
           <div className="rounded-3xl glass-surface p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-2xl font-bold text-[#1b1620]">
-                Need a custom web application or AI workflow?
+                Open to collaborating on web or AI projects
               </h2>
               <p className="mt-1 text-sm text-[#584e5e]">
-                Let&apos;s discuss architecture, UI/UX engineering, and end-to-end delivery.
+                Feel free to reach out to exchange ideas, collaborate, or discuss an upcoming build.
               </p>
             </div>
             <Link

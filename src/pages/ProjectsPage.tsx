@@ -43,16 +43,16 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onInspectProject }) 
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 space-y-8">
         <RevealBlock className="space-y-3 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#f5e6ea] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#963c53]">
-            Engineering Case Studies
+            Project Portfolio
           </span>
           <h1 className="font-display text-4xl font-bold text-[#1b1620] sm:text-5xl">
             Projects &amp;{' '}
             <span className="italic text-kinetic-gradient">System Blueprints</span>
           </h1>
           <p className="text-base leading-relaxed text-[#584e5e]">
-            Every project card displays my verified role, technology stack, and architectural flow.
-            Click <strong className="text-[#1b1620]">Inspect Blueprint</strong> on any card to
-            explore its interactive system diagram, component breakdown, and engineering challenges.
+            Primary projects are highlighted first, followed by secondary projects, hackathon
+            builds, and prototypes. Click <strong className="text-[#1b1620]">Inspect Blueprint</strong> on
+            any card to explore how the application works and my actual contributions.
           </p>
         </RevealBlock>
 
@@ -105,7 +105,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onInspectProject }) 
           </div>
         </RevealBlock>
 
-        {/* Project Grid */}
+        {/* Project Grid: Primary Projects First, Secondary Prototypes Below */}
         {filtered.length === 0 ? (
           <div className="rounded-3xl glass-surface p-12 text-center space-y-3">
             <p className="font-display text-2xl font-bold text-[#1b1620]">
@@ -126,12 +126,55 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onInspectProject }) 
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {filtered.map((project, idx) => (
-              <RevealBlock key={project.id} delay={Math.min(idx * 0.04, 0.2)}>
-                <ProjectCard project={project} onInspect={onInspectProject} />
-              </RevealBlock>
-            ))}
+          <div className="space-y-12">
+            {filtered.some((p) => p.priority === 'primary') && (
+              <section className="space-y-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display text-2xl font-bold text-[#1b1620] sm:text-3xl">
+                    Primary Projects
+                  </h2>
+                  <span className="rounded-full bg-[#f5e6ea] px-3 py-1 font-mono text-[11px] font-semibold text-[#963c53]">
+                    {filtered.filter((p) => p.priority === 'primary').length} Featured
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {filtered
+                    .filter((p) => p.priority === 'primary')
+                    .map((project, idx) => (
+                      <RevealBlock key={project.id} delay={Math.min(idx * 0.04, 0.2)}>
+                        <ProjectCard project={project} onInspect={onInspectProject} />
+                      </RevealBlock>
+                    ))}
+                </div>
+              </section>
+            )}
+
+            {filtered.some((p) => p.priority !== 'primary') && (
+              <section className="space-y-5 pt-4 border-t border-[#b8536b]/14">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-display text-2xl font-bold text-[#1b1620] sm:text-3xl">
+                      Secondary Projects, Studies &amp; Prototypes
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#584e5e]">
+                      Hackathon experiments, ML model evaluations, assignment prototypes, and smaller collaborations.
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-[#eee9f8] px-3 py-1 font-mono text-[11px] font-semibold text-[#5e4899]">
+                    {filtered.filter((p) => p.priority !== 'primary').length} Additional
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {filtered
+                    .filter((p) => p.priority !== 'primary')
+                    .map((project, idx) => (
+                      <RevealBlock key={project.id} delay={Math.min(idx * 0.04, 0.2)}>
+                        <ProjectCard project={project} onInspect={onInspectProject} />
+                      </RevealBlock>
+                    ))}
+                </div>
+              </section>
+            )}
           </div>
         )}
       </div>

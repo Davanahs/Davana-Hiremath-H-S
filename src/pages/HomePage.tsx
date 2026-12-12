@@ -48,7 +48,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
     return () => ctx.revert();
   }, [prefersReduced]);
 
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const FEATURED_ORDER = ['healthbridge', 'clipforge', 'aura-video-studio', 'traveloop'];
+  const featuredProjects = FEATURED_ORDER.map((id) =>
+    PROJECTS.find((p) => p.id === id)
+  ).filter((p): p is ProjectItem => Boolean(p));
 
   const scrollToFeatured = () => {
     const el = document.getElementById('featured-work');
@@ -78,11 +81,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                 {PROFILE.name}
               </p>
               <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-[#1b1620] sm:text-5xl lg:text-[3.75rem]">
-                Architecting{' '}
+                Building{' '}
                 <span className="italic font-semibold text-kinetic-gradient">
-                  Intelligent Backends
+                  Backend Systems
                 </span>{' '}
-                &amp; Multi-Agent AI Systems
+                &amp; Generative AI Applications
               </h1>
             </div>
 
@@ -185,10 +188,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                 <span className="font-mono text-[11px] text-[#84788b]">2025 – 2026</span>
               </div>
               <p className="mt-3 font-display text-2xl font-bold text-[#1b1620]">
-                3 Internships
+                2 Internships + 1 Training Program
               </p>
               <p className="mt-1 text-xs text-[#584e5e]">
-                Ktrix Solutions · Net2Next · Elewayte AWS Training
+                Ktrix Solutions · Net2Next Technologies · Elewayte (AWS Training)
               </p>
             </div>
 
@@ -197,13 +200,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                 <span className="rounded-xl bg-[#f5e6ea] p-2 text-[#963c53]">
                   <Trophy className="h-4 w-4" />
                 </span>
-                <span className="font-mono text-[11px] text-[#84788b]">Anvil · Odoo · Buildathon</span>
+                <span className="font-mono text-[11px] text-[#84788b]">Primary Portfolio</span>
               </div>
               <p className="mt-3 font-display text-2xl font-bold text-[#1b1620]">
-                5 Hackathon Builds
+                4 Featured Projects
               </p>
               <p className="mt-1 text-xs text-[#584e5e]">
-                Multi-Agent OS, CivicLens, Traveloop &amp; OpenEnv
+                HealthBridge, ClipForge, Aura AI Video Studio &amp; Traveloop
               </p>
             </div>
 
@@ -212,13 +215,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                 <span className="rounded-xl bg-[#eee9f8] p-2 text-[#6c57a6]">
                   <Award className="h-4 w-4" />
                 </span>
-                <span className="font-mono text-[11px] text-[#84788b]">Verified</span>
+                <span className="font-mono text-[11px] text-[#84788b]">Completed</span>
               </div>
               <p className="mt-3 font-display text-2xl font-bold text-[#1b1620]">
                 6 Certifications
               </p>
               <p className="mt-1 text-xs text-[#584e5e]">
-                AWS · NPTEL · Google for Startups · JPMC Forage · Scaler
+                AWS · NPTEL · Google for Startups · Scaler · JPMC Forage · Be10X
               </p>
             </div>
           </div>
@@ -233,10 +236,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[#f5e6ea] px-3 py-1 font-mono text-[11px] font-semibold text-[#963c53]">
                   <Sparkles className="h-3.5 w-3.5" />
-                  ENGINEERING MINDSET
+                  LEARNING &amp; BUILDING
                 </div>
                 <h2 className="font-display text-3xl font-bold text-[#1b1620]">
-                  Beyond prompt wrappers—building systems that hold up.
+                  Curiosity, teamwork &amp; practical problem-solving.
                 </h2>
                 <p className="text-sm leading-relaxed text-[#584e5e]">
                   {PROFILE.aboutJourney.approach}
@@ -247,7 +250,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                   to="/about"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#963c53] hover:gap-2.5 transition-all"
                 >
-                  Read my full story &amp; certifications
+                  About me, languages &amp; interests
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -260,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#eee9f8] px-3 py-1 font-mono text-[11px] font-semibold text-[#5e4899]">
                     <Code2 className="h-3.5 w-3.5" />
-                    CORE PRODUCTION STACK
+                    CORE TECHNICAL STACK
                   </span>
                   <Link
                     to="/skills"
@@ -272,14 +275,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {[
-                    { name: 'Python & FastAPI', tag: 'Async Backends' },
-                    { name: 'Multi-LLM Routing', tag: 'Groq · Gemini · OpenRouter' },
-                    { name: 'PostgreSQL & Neon', tag: 'SQL · Prisma · RLS' },
+                    { name: 'Python & FastAPI', tag: 'REST APIs & Services' },
+                    { name: 'Generative AI', tag: 'Groq · Gemini · OpenRouter' },
+                    { name: 'PostgreSQL & Neon', tag: 'SQL · Docker · Schemas' },
                     { name: 'React & Next.js', tag: 'TypeScript · Tailwind' },
                     { name: 'Docker & AWS', tag: 'EC2 · S3 · IAM' },
-                    { name: 'PaddleOCR & CV', tag: 'YOLOv12 · MediaPipe' },
-                    { name: 'FFmpeg & Whisper', tag: 'Media Pipelines' },
-                    { name: 'JWT & AES-256-GCM', tag: 'Security & RBAC' },
+                    { name: 'PaddleOCR & CV', tag: 'YOLOv12 · ResNet50' },
+                    { name: 'FFmpeg & Whisper', tag: 'Media Workflows' },
+                    { name: 'JWT & AES-256', tag: 'Auth & Encryption' },
                   ].map((item) => (
                     <div
                       key={item.name}
@@ -321,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
               Featured Case Studies
             </span>
             <h2 className="font-display text-3xl font-bold text-[#1b1620] sm:text-4xl">
-              Selected Systems &amp; Architectures
+              Primary Projects &amp; Systems
             </h2>
           </div>
           <Link
@@ -355,7 +358,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                   Hackathons &amp; Buildathons
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#584e5e]">
-                  Anvil 2026 Omium Track, Net2Next Buildathon, CivicLens, Traveloop &amp; OpenEnv.
+                  Official hackathon entries, mentored Buildathon work, and hackathon-related prototypes.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#1b1620]">
                   Explore Hackathons <ArrowRight className="h-3.5 w-3.5" />
@@ -372,7 +375,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onInspectProject }) => {
                   Freelancing Case Studies
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#584e5e]">
-                  Official corporate website built for Sunshine Infratech with project galleries &amp; motion.
+                  Collaborative client website developed for Sunshine Infratech.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#1b1620]">
                   View Client Case Study <ArrowRight className="h-3.5 w-3.5" />

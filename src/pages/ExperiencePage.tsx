@@ -9,15 +9,15 @@ export const ExperiencePage: React.FC = () => {
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 space-y-10">
         <RevealBlock className="space-y-3 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#eee9f8] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#5e4899]">
-            Professional Timeline
+            2 Internships + 1 Training Program
           </span>
           <h1 className="font-display text-4xl font-bold text-[#1b1620] sm:text-5xl">
             Internships &amp;{' '}
-            <span className="italic text-kinetic-gradient">Industry Experience</span>
+            <span className="italic text-kinetic-gradient">Training Experience</span>
           </h1>
           <p className="text-base leading-relaxed text-[#584e5e]">
-            Hands-on engineering across FastAPI backends, Neon PostgreSQL, multi-AI routing logic,
-            Buildathon team prototyping, and AWS cloud infrastructure.
+            Practical exposure through two technical internships (Ktrix Solutions and Net2Next
+            Technologies) and a structured AWS Cloud Computing training program at Elewayte.
           </p>
         </RevealBlock>
 
@@ -102,22 +102,42 @@ export const ExperiencePage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#b8536b]/12 pt-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full border border-[#e5d4db] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1b1620]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                  <div className="mt-6 space-y-4 border-t border-[#b8536b]/12 pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-[#e5d4db] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1b1620]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="inline-flex items-center gap-1.5 rounded-2xl bg-[#fbf5f7] px-3.5 py-2 text-xs text-[#963c53] border border-[#ecd5dd]">
+                        <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                        <span>{exp.verifiedOutcome}</span>
+                      </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 rounded-2xl bg-[#fbf5f7] px-3.5 py-2 text-xs text-[#963c53] border border-[#ecd5dd]">
-                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                      <span>{exp.verifiedOutcome}</span>
-                    </div>
+                    {exp.separateProjectStack && (
+                      <div className="rounded-2xl border border-[#dfd7ef] bg-[#f8f5fd] p-4 space-y-2">
+                        <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5e4899]">
+                          {exp.separateProjectStack.title}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {exp.separateProjectStack.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full border border-[#d6cceb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1b1620]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </MagneticCard>
               </div>

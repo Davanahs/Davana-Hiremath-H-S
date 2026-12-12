@@ -36,7 +36,7 @@ export const Navbar: React.FC = () => {
               Davana Hiremath H S
             </p>
             <p className="font-mono text-[10px] text-[#84788b]">
-              AI &amp; Backend Architect
+              Software Developer · Backend &amp; GenAI
             </p>
           </div>
         </Link>

@@ -15,15 +15,15 @@ export const HackathonsPage: React.FC<HackathonsPageProps> = ({ onInspectProject
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 space-y-10">
         <RevealBlock className="space-y-3 max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#f5e6ea] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#963c53]">
-            Hackathons &amp; Buildathons
+            Hackathons, Buildathons &amp; Prototypes
           </span>
           <h1 className="font-display text-4xl font-bold text-[#1b1620] sm:text-5xl">
-            Shipping Under{' '}
-            <span className="italic text-kinetic-gradient">Sprint Constraints</span>
+            Team Sprints &amp;{' '}
+            <span className="italic text-kinetic-gradient">Hackathon Builds</span>
           </h1>
           <p className="text-base leading-relaxed text-[#584e5e]">
-            Rapid prototyping, multi-agent orchestration, civic AI, travel intelligence, and
-            mentored Buildathon projects—each documented strictly with verified event details.
+            Confirmed hackathon participations, mentored Buildathon work, and hackathon-related
+            prototypes—clearly labeled by participation type without unverified claims.
           </p>
         </RevealBlock>
 
@@ -106,32 +106,19 @@ export const HackathonsPage: React.FC<HackathonsPageProps> = ({ onInspectProject
                       </div>
                     </div>
 
-                    {/* Right Action / Screenshot Column */}
+                    {/* Right Action / Architecture Box Column */}
                     <div className="lg:col-span-4 flex flex-col justify-between gap-4 border-t border-[#b8536b]/12 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-                      {hack.screenshotUrl ? (
-                        <div className="overflow-hidden rounded-2xl border border-[#e7d6dc] bg-white">
-                          <img
-                            src={hack.screenshotUrl}
-                            alt={hack.projectDeveloped}
-                            className="h-44 w-full object-cover object-top"
-                          />
-                          <p className="px-3 py-1.5 font-mono text-[10px] text-[#84788b]">
-                            Verified execution capture
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="flex flex-1 flex-col justify-center rounded-2xl border border-[#e7d6dc] bg-[#fbf6f8] p-5 bg-studio-grid">
-                          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#963c53]">
-                            Sprint Architecture
-                          </p>
-                          <p className="mt-2 font-display text-xl font-bold text-[#1b1620]">
-                            {hack.projectDeveloped}
-                          </p>
-                          <p className="mt-1 text-xs text-[#584e5e]">
-                            {hack.organization}
-                          </p>
-                        </div>
-                      )}
+                      <div className="flex flex-1 flex-col justify-center rounded-2xl border border-[#e7d6dc] bg-[#fbf6f8] p-5 bg-studio-grid">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#963c53]">
+                          {hack.classification}
+                        </p>
+                        <p className="mt-2 font-display text-xl font-bold text-[#1b1620]">
+                          {hack.projectDeveloped}
+                        </p>
+                        <p className="mt-1 text-xs text-[#584e5e]">
+                          {hack.organization}
+                        </p>
+                      </div>
 
                       <div className="flex flex-col gap-2">
                         {linkedProject && (

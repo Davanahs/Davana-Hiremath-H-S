@@ -10,6 +10,9 @@ interface ProjectCardProps {
   onInspect: (project: ProjectItem) => void;
 }
 
+// Temporarily disabled while screenshots are being finalized; assets stay intact in public/images/projects/
+const SHOW_PROJECT_PREVIEWS = false;
+
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) => {
   return (
     <MagneticCard className="flex h-full flex-col justify-between p-5 sm:p-6">
@@ -36,7 +39,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
         </div>
 
         {/* Distinct Visual Treatment per project nature */}
-        {project.screenshotUrl ? (
+        {SHOW_PROJECT_PREVIEWS && project.screenshotUrl ? (
           <div className="group relative overflow-hidden rounded-2xl border border-[#e8d8de] bg-[#fbf6f8]">
             <img
               src={project.screenshotUrl}
@@ -54,6 +57,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onInspect }) 
             edges={project.blueprintEdges}
             mode="compact"
           />
+        )}
+
+        {project.inProgressFeature && (
+          <div className="flex items-center gap-2 rounded-2xl border border-[#e8d2d9] bg-[#fdf5f7] px-3 py-2 text-[11px] text-[#584e5e]">
+            <span className="shrink-0 rounded-full bg-[#963c53] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+              In Progress
+            </span>
+            <span className="truncate">{project.inProgressFeature}</span>
+          </div>
         )}
 
         {/* Short Description */}

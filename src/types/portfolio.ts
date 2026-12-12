@@ -54,6 +54,8 @@ export interface ProjectItem {
   blueprintNodes: BlueprintNode[];
   blueprintEdges: BlueprintEdge[];
   featured?: boolean;
+  priority?: 'primary' | 'secondary';
+  inProgressFeature?: string;
   note?: string;
 }
 
@@ -63,10 +65,14 @@ export interface ExperienceItem {
   role: string;
   location: string;
   duration: string;
-  type: 'Internship' | 'Training';
+  type: 'Internship' | 'Training Program';
   summary: string;
   responsibilities: string[];
   technologies: string[];
+  separateProjectStack?: {
+    title: string;
+    technologies: string[];
+  };
   contributions: string[];
   verifiedOutcome: string;
 }
@@ -77,6 +83,12 @@ export interface HackathonItem {
   organization: string;
   location: string;
   date: string;
+  classification:
+    | 'Official Hackathon Participation'
+    | 'Mentored Buildathon'
+    | 'Hackathon-Related Project'
+    | 'Hackathon-Related Prototype'
+    | 'Independent Prototype';
   statusLabel: string;
   projectDeveloped: string;
   linkedProjectId?: string;
