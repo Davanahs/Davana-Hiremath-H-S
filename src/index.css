@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #fbf7f8;
+  --bg-ivory: #fdfbfa;
+  --bg-blush: #f5e6ea;
+  --bg-lavender: #eee9f8;
+  --ink-primary: #1b1620;
+  --ink-secondary: #584e5e;
+  --ink-muted: #84788b;
+  --accent-rose: #b8536b;
+  --accent-rose-deep: #963c53;
+  --accent-rose-soft: #ecc9d2;
+  --accent-lavender: #7c67b2;
+  --border-soft: rgba(184, 83, 107, 0.14);
+  --border-strong: rgba(184, 83, 107, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+}
+
+/* Architectural micro-dot canvas */
+.bg-studio-grid {
+  background-image:
+    radial-gradient(rgba(184, 83, 107, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(124, 103, 178, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 103, 178, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+/* Glassmorphic elevated surface */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(253, 248, 249, 0.72) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(184, 83, 107, 0.14);
+  box-shadow:
+    0 18px 48px -24px rgba(102, 54, 71, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-surface-hover {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-surface-hover:hover {
+  border-color: rgba(184, 83, 107, 0.32);
+  box-shadow:
+    0 26px 56px -22px rgba(138, 62, 85, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Luminous rose-lavender text gradient */
+.text-kinetic-gradient {
+  background: linear-gradient(120deg, #1b1620 0%, #9d415a 45%, #6c57a6 80%, #1b1620 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGradient 9s ease infinite;
+}
+
+@keyframes shimmerGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-aurora {
+  animation: auroraDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.8s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7eff2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 83, 107, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 83, 107, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-aurora,
+  .animate-float-slow,
+  .animate-dash-flow,
+  .text-kinetic-gradient {
+    animation: none !important;
+  }
+}
